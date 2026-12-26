@@ -1,0 +1,8 @@
+.venv/
+data/
+models/
+*.pth
+submission*.csv
+__pycache__/
+*.ipynb_checkpoints
+.ipynb_checkpoints/
