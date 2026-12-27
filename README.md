@@ -13,8 +13,10 @@ Detailed engineering log & ablation notes: **[Work Journal ML-002](https://githu
 | **V1 (stale root ckpt)** | `ResNet18`, `Adam(1e-3)`, HFlip only | `224×224` | Weighted CE | — | `58.13%` | — | `0.56` |
 | **V1 (best local ckpt)** | `ResNet18`, `Adam(1e-3)`, HFlip only | `224×224` | Weighted CE | — | `73.33%` | `0.6176` | — |
 | **V2 Stage 1 (+4× TTA)** | `ConvNeXt-Tiny`, `AdamW(2e-4)`, warmup + cosine, `bf16` | `256×256` | `CE(label_smooth=0.1)` | `88.82%` | `89.07%` | `0.7979` | — |
-| **V2 Stage 2 (single)** | Progressive resize from Stage 1, `AdamW(4e-5)`, `bf16` | `384×384` | `CE(label_smooth=0.1)` | **`89.50%`** | `88.94%` | — | — |
-| **V2 Stage 2 (+4× TTA)** | **Winning checkpoint** (`convnext_tiny`, 4-view flip TTA) | **`384×384`** | **`CE(label_smooth=0.1)`** | **`89.47%`** | **`89.50%`** | **`0.8034`** | *Submitted (CPU)* |
+| **V2 Stage 2 (single)** | Progressive resize from Stage 1, `AdamW(4e-5)`, `bf16` *(submitted on CPU)* | `384×384` | `CE(label_smooth=0.1)` | **`89.50%`** | `88.94%` | — | **`0.8855` Pub / `0.8875` Priv** ✅ |
+| **V2 Stage 2 (+4× TTA)** | **Winning checkpoint** (`convnext_tiny`, 4-view flip TTA) | **`384×384`** | **`CE(label_smooth=0.1)`** | **`89.47%`** | **`89.50%`** | **`0.8034`** | *Local GPU only* |
+
+> **Generalization check:** Local single-view test (`88.94%`) matched Kaggle's hidden test set within **0.19%** (**`0.8875` Private / `0.8855` Public** — a **`+0.3275`** jump over V1's `0.56` LB). Submitting with 4× TTA enabled on a GPU remains an easy `+0.5%` follow-up once queue capacity frees up.
 
 ![V1 vs V2 Training Curve](./reports/figures/v2_training_curve.png)
 
